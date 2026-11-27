@@ -1,0 +1,13 @@
+{
+  "proof": {
+    "version": "estate-static-editorial-v1",
+    "repository": "acwokas/adrian-2026",
+    "path": "src/content/friday-frame/2026-11-27-the-bot-bought-the-shoes.md",
+    "document_sha256": "523fec21511ba781b41c73987c97e58afca23daadfd2d3176cab81ad6d78a9ab",
+    "review_sha256": "4a9910c90e911a3f7a6329a0605786f9c10285f7d67dc9595e367f773b599487",
+    "source_sha256": "bc3e66cf34c9af3e7a56d4ee39f19a8b2a5802bc74e489e50b456e6bef46f768",
+    "reviewed_at": "2026-11-27T01:26:54.756Z",
+    "expires_at": "2026-12-04T01:26:54.756Z"
+  },
+  "signature": "oBqhmuRqOVPD8djaBWjrLu3gQ6TpmhrUEz6l6mihjobmES9YrMvXvJIw6gdcAwhwt+CFEnC+LmZwgbg90S1SBQ=="
+}

@@ -1,7 +1,7 @@
 ---
 title: "The bot bought the shoes. Who’s taking them back?"
 date: 2026-11-27
-draft: true
+draft: false
 sourceReferences:
   - "https://www.visa.com.sg/about-visa/newsroom/press-releases/visa-expands-agentic-ready-to-help-scale-trusted-ai-commerce-in-asia-pacific.html"
   - "https://www.visa.com/en-us/business/programs/visa-agentic-ready-for-acceptance"

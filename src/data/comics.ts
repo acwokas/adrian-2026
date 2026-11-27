@@ -1,3 +1,4 @@
+import returnsComic from '../assets/comics/2026-11-27-the-bot-bought-the-shoes.png';
 import regionalComic from '../assets/comics/2026-11-20-one-plan-every-market.png';
 import delegationComic from '../assets/comics/2026-11-13-take-ownership.png';
 import { getCollection } from 'astro:content';
@@ -7,6 +8,19 @@ import experienceComic from '../assets/comics/2026-10-30-where-will-experience-c
 // Register approved final artwork here without changing the reviewed article.
 // Titles, dates, summaries and publication state come from Friday Frame.
 const comicArtwork = [
+  {
+    frameId: '2026-11-27-the-bot-bought-the-shoes',
+    image: returnsComic,
+    alt: 'Six-panel Friday Frame comic in which an AI buys trainers that do not fit and two robots at the returns desk ask to speak to each other’s human.',
+    panels: [
+      'The shopping bot presents a box of green trainers: “Ordered.”',
+      'The customer tries them on: “They don’t fit.”',
+      'The returns-desk bot asks: “Order number?”',
+      'The shopping bot asks the returns-desk bot: “Can I speak to your human?”',
+      'The returns-desk bot replies: “Can I speak to yours?”',
+      'Between the two robots, the customer holds up the trainers: “I’m right here.”',
+    ],
+  },
   {
     frameId: '2026-11-20-your-regional-strategy-needs-a-local-version',
     image: regionalComic,
