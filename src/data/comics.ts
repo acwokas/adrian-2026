@@ -1,3 +1,4 @@
+import appsComic from '../assets/comics/2026-12-04-everyone-built-an-app.png';
 import returnsComic from '../assets/comics/2026-11-27-the-bot-bought-the-shoes.png';
 import regionalComic from '../assets/comics/2026-11-20-one-plan-every-market.png';
 import delegationComic from '../assets/comics/2026-11-13-take-ownership.png';
@@ -8,6 +9,19 @@ import experienceComic from '../assets/comics/2026-10-30-where-will-experience-c
 // Register approved final artwork here without changing the reviewed article.
 // Titles, dates, summaries and publication state come from Friday Frame.
 const comicArtwork = [
+  {
+    frameId: '2026-12-04-everyone-built-an-app',
+    image: appsComic,
+    alt: 'Everyone built an app. Nobody knows which one to use. A fictional six-panel office comic about three apps giving different revenue figures, with Adrian Watkins’s approved photographic avatar and signature.',
+    panels: [
+      'A manager says, “We need one source of truth.”',
+      'A colleague beside a green robot announces, “I built an app!”',
+      'A colleague beside an orange robot says, “So did I!”',
+      'A colleague beside a blue robot says, “Me too!”',
+      'The manager asks, “What was last month’s revenue?”',
+      'The three robots hold up different answers: $1.2m, $900k and $1.5m. Nobody knows which one to use.',
+    ],
+  },
   {
     frameId: '2026-11-27-the-bot-bought-the-shoes',
     image: returnsComic,

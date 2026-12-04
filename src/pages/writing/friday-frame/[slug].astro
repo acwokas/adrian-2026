@@ -40,6 +40,8 @@ const articleJsonLd = {
   headline: note.data.title,
   description: note.data.summary,
   datePublished: note.data.date.toISOString(),
+  ...(comic ? { image: new URL(comic.image.src, siteOrigin).href } : {}),
+  mainEntityOfPage: shareUrl,
   author: { '@id': PERSON_ID },
   isPartOf: {
     '@type': 'Series',
@@ -53,7 +55,7 @@ const articleJsonLd = {
   description={note.data.summary}
   current="writing"
   ogType="article"
-  ogImage={note.id === '2026-11-06-should-you-pay-for-how-long-it-used-to-take'
+  ogImage={comic ? comic.image.src : note.id === '2026-11-06-should-you-pay-for-how-long-it-used-to-take'
     ? '/og/pricing-comic-nov6.png'
     : '/og/friday-portrait-nov6.png'}
   ogImageAlt={`${cleanTitle}. Friday Frame by Adrian Watkins.`}
