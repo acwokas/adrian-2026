@@ -4,7 +4,6 @@ date: 2026-12-04
 draft: false
 sourceReferences:
   - "https://nsearchives.nseindia.com/corporate/ZOMATO_02122026203429_DisclosureStockeexchangesigned.pdf#page=2"
-  - "https://www.ether.dev/intro"
   - "https://www.business-standard.com/amp/technology/artificial-intelligence/deepinder-goyal-opens-ether-ai-platform-built-by-rogue-zomato-engineers-126120201468_1.html"
 summary: "AI has made building software considerably easier. Running a business is still the hard bit."
 ---
