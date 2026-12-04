@@ -1,0 +1,13 @@
+{
+  "proof": {
+    "version": "estate-static-editorial-v1",
+    "repository": "acwokas/adrian-2026",
+    "path": "src/content/friday-frame/2026-12-04-everyone-built-an-app.md",
+    "document_sha256": "f579920192081c3e7238082f78b85e63f5bd7d91580aeddad862f4d86b538655",
+    "review_sha256": "87060bda7215c4c22995b19382816bb6fe0776486ed7ffe3e4288566b4d22c6c",
+    "source_sha256": "6f8b56f3132d5e6c71ebe24346096dd948145766d63cfe2df097ce611cd1d268",
+    "reviewed_at": "2026-12-04T03:56:14.467Z",
+    "expires_at": "2026-12-11T03:56:14.467Z"
+  },
+  "signature": "gM5919DgttJgrpnS7X/LWK2AezA2kPCReXX36avBST2L/1p3guhW8v5K+g15kx1WkkljLH9FMfgjfoOZdm45BQ=="
+}
