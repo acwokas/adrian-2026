@@ -1,28 +1,61 @@
 {
-  "updated_at": "2026-11-05T15:03:42.637175+00:00",
-  "selection": "Manually curated articles with Adrian Watkins bylines, checked on 5 November 2026. Original publication dates and canonical destinations retained.",
+  "updated_at": "2026-12-04",
+  "selection": "Selected pieces personally bylined Adrian Watkins, checked on 4 December 2026. Original publication dates and canonical destinations retained.",
   "entries": [
     {
-      "slug": "thailand-asean-ai-procurement-friendly-2026",
-      "title": "Thailand's AI Opportunity Needs a Procurement Evidence Test",
-      "excerpt": "Why an AI strategy announcement is only the beginning of understanding how a public-sector customer actually buys.",
-      "published_at": "2026-09-20T00:00:35+00:00",
+      "slug": "what-backs-an-ai-health-claim-in-europe-2026-11-22",
+      "title": "How to Read the Evidence Behind a Health AI Claim",
+      "excerpt": "How to distinguish medical-device conformity, study results and sandbox participation when assessing an AI claim.",
+      "published_at": "2026-11-23T00:14:27.396Z",
+      "source": "ai-in-europe",
+      "site_name": "AI in Europe",
+      "topic": "Policy & evidence",
+      "author": "Adrian Watkins",
+      "canonical_url": "https://aiineurope.co/opinion/what-backs-an-ai-health-claim-in-europe-2026-11-22"
+    },
+    {
+      "slug": "ai-skills-demand-mena-uneven-evidence",
+      "title": "AI Skills Demand in MENA Needs a Better Question",
+      "excerpt": "Why job adverts, training programmes and employer evidence answer different questions about demand for AI skills.",
+      "published_at": "2026-11-16T02:19:28.309Z",
+      "source": "ai-in-arabia",
+      "site_name": "AI in Arabia",
+      "topic": "Skills & evidence",
+      "author": "Adrian Watkins",
+      "canonical_url": "https://aiinarabia.com/opinion/ai-skills-demand-mena-uneven-evidence"
+    },
+    {
+      "slug": "japan-industrial-ai-measurable-outcomes-2026-11-15",
+      "title": "What Yokogawa’s Industrial AI Claims Show About Measured Results",
+      "excerpt": "What three industrial AI disclosures can show about the move from trial to adoption, and what they cannot establish.",
+      "published_at": "2026-11-15T00:00:00Z",
       "source": "ai-in-asia",
       "site_name": "AI in Asia",
       "topic": "Business & execution",
       "author": "Adrian Watkins",
-      "canonical_url": "https://aiinasia.com/opinion/thailand-asean-ai-procurement-friendly-2026"
+      "canonical_url": "https://aiinasia.com/opinion/japan-industrial-ai-measurable-outcomes-2026-11-15"
     },
     {
-      "slug": "eu-poland-warsaw-ai-capital-2026-09-13",
-      "title": "Poland's AI Opportunity Needs Products, Financing and Access to Compute",
-      "excerpt": "Looking beyond national AI ambitions to the financing, product development and access to computing that businesses need.",
-      "published_at": "2026-09-13T10:08:57+00:00",
+      "slug": "what-europes-biggest-ai-funding-rounds-actually-show",
+      "title": "Reading Europe's AI Funding Headlines Beyond the Big Numbers",
+      "excerpt": "A closer look at what fundraising, valuations and policy targets tell us about European AI progress.",
+      "published_at": "2026-11-08T12:32:36.387Z",
       "source": "ai-in-europe",
       "site_name": "AI in Europe",
       "topic": "Investment & innovation",
       "author": "Adrian Watkins",
-      "canonical_url": "https://aiineurope.co/opinion/eu-poland-warsaw-ai-capital-2026-09-13"
+      "canonical_url": "https://aiineurope.co/opinion/what-europes-biggest-ai-funding-rounds-actually-show"
+    },
+    {
+      "slug": "asia-ai-chip-supply-disclosures-2026",
+      "title": "What Public Disclosures Actually Show About Asia's AI Chip Supply",
+      "excerpt": "A comparison of what contracts, revenue and pilot milestones tell us about Asia’s chip supply.",
+      "published_at": "2026-11-08T00:00:00Z",
+      "source": "ai-in-asia",
+      "site_name": "AI in Asia",
+      "topic": "Compute & supply chains",
+      "author": "Adrian Watkins",
+      "canonical_url": "https://aiinasia.com/opinion/asia-ai-chip-supply-disclosures-2026"
     },
     {
       "slug": "the-nine-thousand-ceiling",
@@ -45,17 +78,6 @@
       "topic": "Cars & city life",
       "author": "Adrian Watkins",
       "canonical_url": "https://coewatch.sg/analysis/ev-registrations-2026"
-    },
-    {
-      "slug": "arabic-llm-falcon-allam-fanar-three-bets-2026",
-      "title": "Three Capitals, Three Bets: Inside the Arabic LLM Race in Abu Dhabi, Riyadh, and Doha",
-      "excerpt": "Three approaches to Arabic-language AI, exploring the choices behind open models, consumer products and specialised systems.",
-      "published_at": "2026-05-03T15:49:14+00:00",
-      "source": "ai-in-arabia",
-      "site_name": "AI in Arabia",
-      "topic": "Language & technology",
-      "author": "Adrian Watkins",
-      "canonical_url": "https://aiinarabia.com/opinion/arabic-llm-falcon-allam-fanar-three-bets-2026"
     }
   ]
 }
