@@ -1,3 +1,4 @@
+import mediaPlanComic from '../assets/comics/2026-12-11-the-rules-changed-did-the-media-plan.png';
 import appsComic from '../assets/comics/2026-12-04-everyone-built-an-app.png';
 import returnsComic from '../assets/comics/2026-11-27-the-bot-bought-the-shoes.png';
 import regionalComic from '../assets/comics/2026-11-20-one-plan-every-market.png';
@@ -9,6 +10,19 @@ import experienceComic from '../assets/comics/2026-10-30-where-will-experience-c
 // Register approved final artwork here without changing the reviewed article.
 // Titles, dates, summaries and publication state come from Friday Frame.
 const comicArtwork = [
+  {
+    frameId: '2026-12-11-the-rules-changed-did-the-media-plan',
+    image: mediaPlanComic,
+    alt: 'Six-panel Friday Frame comic set one year into Australia’s under-16 social media rules. A team updates the date on a media plan but carries forward the same reach estimate.',
+    panels: [
+      'A colleague opens the meeting: “New year. New plan.”',
+      'Another colleague crosses out 2026 and writes 2027: “Updated the date.”',
+      'The first colleague points to the chart: “What about reach?”',
+      'The other colleague replies: “Same as last year.”',
+      'The first colleague asks: “Where did that number come from?”',
+      'The robot holds up a label: “Estimated inheritance.”',
+    ],
+  },
   {
     frameId: '2026-12-04-everyone-built-an-app',
     image: appsComic,
