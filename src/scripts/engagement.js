@@ -4,8 +4,8 @@
   window.__awTracking = true;
   const production = /^(www\.)?adrianwatkins\.com$/.test(location.hostname);
   const bot = /bot|crawler|spider|headlesschrome|playwright|puppeteer|selenium/i.test(navigator.userAgent);
-  const allowed = new Set(['book_view', 'book_read_start', 'book_read_progress', 'book_engaged_read', 'book_signup', 'cv_download', 'aw_link_click', 'aw_download', 'aw_section_view', 'aw_scroll_depth', 'aw_engaged_read', 'aw_form_start', 'aw_form_submit', 'aw_form_error', 'aw_form_success', 'aw_booking_step', 'aw_menu_toggle', 'aw_share', 'sign_up', 'generate_lead']);
-  const parameters = new Set(['link_type', 'link_domain', 'link_path', 'link_label', 'placement', 'section_name', 'percent_scrolled', 'form_name', 'error_type', 'method', 'lead_type', 'booking_step', 'action', 'engagement_time_msec']);
+  const allowed = new Set(['book_view', 'book_read_start', 'book_read_progress', 'book_engaged_read', 'book_signup', 'cv_download', 'aw_link_click', 'aw_download', 'aw_resource_click', 'aw_section_view', 'aw_scroll_depth', 'aw_engaged_read', 'aw_form_start', 'aw_form_submit', 'aw_form_error', 'aw_form_success', 'aw_booking_step', 'aw_menu_toggle', 'aw_share', 'sign_up', 'generate_lead']);
+  const parameters = new Set(['link_type', 'link_domain', 'link_path', 'link_label', 'link_id', 'link_url', 'placement', 'section_name', 'percent_scrolled', 'form_name', 'error_type', 'method', 'lead_type', 'booking_step', 'action', 'engagement_time_msec']);
   const clean = value => String(value || '').replace(/[^\s@]+@[^\s@]+/g, '[redacted]').slice(0, 100);
   function track(name, values = {}) {
     if (!production || bot || !allowed.has(name)) return;
@@ -32,6 +32,21 @@
     if (link) {
       const url = new URL(link.href, location.href);
       const placement = sectionName(link);
+      const resource = link.dataset.awResource;
+      if (resource && /^(edge-worksheet|meeting-brief|decision-log|edge-working-brief|before-you-send)$/.test(resource) && /^https?:$/.test(url.protocol)) {
+        if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+        try { if (localStorage.getItem('aw_analytics_optout') === '1') return; } catch { return; }
+        track('aw_resource_click', {
+          link_id: resource,
+          link_label: resource,
+          link_domain: url.hostname,
+          link_path: url.pathname,
+          link_url: url.origin + url.pathname,
+          link_type: link.hasAttribute('download') ? 'download' : 'tool',
+          placement,
+        });
+        return;
+      }
       const method = link.closest('.share') ? (url.protocol === 'mailto:' ? 'email' : url.hostname) : null;
       if (method) { track('aw_share', {method, placement}); return; }
       const internal = url.origin === location.origin;

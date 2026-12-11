@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const tools = [
+  { id:'edge-worksheet', title:'EDGE decision worksheet', text:'For a decision that keeps going round in circles. Put the evidence, choices and next step on one page.', href:'/documents/EDGE-Decision-Worksheet.pdf', action:'Download worksheet (PDF)', download:true },
+  { id:'meeting-brief', title:'One-page meeting brief', text:'Set out the decision, the options and what you need from each person before you all get in the room.', href:'/documents/meeting-brief.txt', action:'Download meeting brief (text)', download:true },
+  { id:'decision-log', title:'Decision log', text:'Record what was decided, why, who owns it and what would make you revisit it.', href:'/documents/decision-log.txt', action:'Download decision log (text)', download:true },
+  { id:'edge-working-brief', title:'EDGE working brief', text:'Work through a decision step by step, from gathering evidence to deciding who does what.', href:'https://democratising.ai/tools/edge-journey', action:'Open the working brief', download:false },
+  { id:'before-you-send', title:'Before You Send', text:'Review a tricky message and compare a suggested revision with your original before you send it.', href:'https://democratising.ai/tools/before-you-send', action:'Open Before You Send', download:false },
+];
+---
+<BaseLayout title="Useful Tools | Adrian Watkins" description="Free templates and tools for clearer decisions, shorter meetings and better messages.">
+  <section class="stub">
+    <div class="container">
+      <p class="eyebrow"><a href="/bookshelf">Adrian’s Bookshelf</a> / Useful Tools</p>
+      <h1>Useful Tools</h1>
+      <p class="lede">Free, practical tools for getting a decision made, making a meeting worth having or writing a message you won’t regret.</p>
+      <ul class="tools-list">
+        {tools.map(tool => (
+          <li>
+            <p class="eyebrow">{tool.download ? 'Template' : 'Interactive tool'}</p>
+            <h2>{tool.title}</h2>
+            <p>{tool.text}</p>
+            <a href={tool.href} download={tool.download || undefined} data-aw-resource={tool.id}>{tool.action} →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .tools-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 36px; padding: 0; margin: 42px 0 0; }
+  .tools-list li { padding: 20px 0; border-top: 1px solid var(--rule); min-width: 0; }
+  .tools-list h2 { margin: 6px 0 12px; font-size: clamp(25px, 3vw, 36px); }
+  .tools-list a { text-underline-offset: 3px; }
+  @media (max-width: 650px) { .tools-list { grid-template-columns: 1fr; gap: 10px; } }
+</style>

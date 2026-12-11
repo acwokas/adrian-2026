@@ -1,0 +1,19 @@
+DECISION LOG
+Adrian Watkins · adrianwatkins.com/tools
+
+Copy one entry per material decision.
+
+Decision:
+Date:
+Accountable owner:
+What problem are we solving?
+
+Options considered (including doing nothing):
+What we chose and why:
+Evidence we relied on:
+Assumptions or questions still open:
+
+Who needs to know?
+Next action / owner / due date:
+Review date or condition:
+What would make us change this decision?
