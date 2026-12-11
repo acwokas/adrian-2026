@@ -1,4 +1,5 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import FridayFramePromo from '../../../components/FridayFramePromo.astro';
 import ShareButtons from '../../../components/ShareButtons.astro';
@@ -17,6 +18,7 @@ export async function getStaticPaths() {
 
 const { note } = Astro.props;
 const comic = (await getPublishedComics()).find(entry => entry.frameId === note.id);
+const fullComic = comic ? await getImage({ src: comic.image, width: comic.image.width, format: 'webp', quality: 90 }) : null;
 const { Content } = await render(note);
 
 // Strip trailing sentence punctuation so the meta title chain does not render
@@ -79,11 +81,27 @@ const articleJsonLd = {
         {note.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}
       </p>
       {note.data.titleHtml ? <h1 set:html={note.data.titleHtml} /> : <h1>{note.data.title}</h1>}
-      <p class="lede">{note.data.summary}</p>
-      {comic && <p><a href={`/writing/comics#${comic.frameId}`}>View the comic for this Friday Frame →</a></p>}
-
-      <div class="prose" style="font-family:'Manrope',sans-serif;font-size:18px;line-height:1.7;color:var(--ink);margin-top:40px">
-        <Content />
+      <div class:list={['frame-reading', { 'frame-reading--with-comic': comic }]}>
+        <div class="frame-copy">
+          <p class="lede">{note.data.summary}</p>
+          {comic && <p class="frame-comic-small"><a href={`/writing/comics#${comic.frameId}`}>View the comic for this Friday Frame →</a></p>}
+          <div class="prose frame-prose">
+            <Content />
+          </div>
+        </div>
+        {comic && fullComic && (
+          <aside class="frame-comic" aria-label="Companion comic">
+            <figure>
+              <a class="frame-comic-art" href={fullComic.src} target="_blank" rel="noopener noreferrer">
+                <Image src={comic.image} alt={comic.alt} widths={[360, 480, 720, 960]} sizes="(min-width: 1280px) 432px, (min-width: 1024px) 34vw, 1px" format="webp" quality={85} loading="lazy" decoding="async" />
+              </a>
+              <figcaption>
+                <a href={fullComic.src} target="_blank" rel="noopener noreferrer">Open full-size comic <span aria-hidden="true">↗</span></a>
+                <a href={`/writing/comics#${comic.frameId}`}>Read the text version</a>
+              </figcaption>
+            </figure>
+          </aside>
+        )}
       </div>
 
       <ShareButtons
@@ -130,6 +148,20 @@ const articleJsonLd = {
 </BaseLayout>
 
 <style>
+  .frame-copy, .frame-comic { min-width: 0; }
+  .frame-prose { font-family: 'Manrope', sans-serif; font-size: 18px; line-height: 1.7; color: var(--ink); margin-top: 40px; }
+  .frame-comic { display: none; }
+  .frame-comic figure { margin: 0; }
+  .frame-comic-art { display: block; }
+  .frame-comic-art img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .frame-comic-art:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .frame-comic figcaption { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; margin-top: 12px; }
+  @media (min-width: 1024px) {
+    .frame-reading--with-comic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 34%); align-items: start; gap: clamp(32px, 4vw, 64px); }
+    .frame-comic { display: block; }
+    .frame-comic-small { display: none; }
+  }
+
   .breadcrumb {
     font-size: 13px;
     letter-spacing: 0.04em;
