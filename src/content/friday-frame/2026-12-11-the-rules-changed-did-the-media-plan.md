@@ -1,7 +1,7 @@
 ---
 title: "The rules changed. Did the media plan?"
 date: 2026-12-11
-draft: true
+draft: false
 sourceReferences:
   - "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions"
   - "https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot"

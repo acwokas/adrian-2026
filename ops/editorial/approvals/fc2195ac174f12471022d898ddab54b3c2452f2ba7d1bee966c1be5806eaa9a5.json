@@ -1,0 +1,13 @@
+{
+  "proof": {
+    "version": "estate-static-editorial-v1",
+    "repository": "acwokas/adrian-2026",
+    "path": "src/content/friday-frame/2026-12-11-the-rules-changed-did-the-media-plan.md",
+    "document_sha256": "a7a8277fa34481ec2855be3ceff6019ec5122ccec48927f60723f487926d5328",
+    "review_sha256": "d26d4440566e015d33b0fcc722b156bab6dae0efe421cbe6a0e8392e1205be83",
+    "source_sha256": "31c5465915529d45aa7782005262e854b9c9b79c0751ba5d6d0ab56ce594e9c7",
+    "reviewed_at": "2026-12-11T02:39:09.051Z",
+    "expires_at": "2026-12-18T02:39:09.051Z"
+  },
+  "signature": "OMiUAKz84sv8pTwVD85uXOpYsKI+zm7t3TJ03RHEtQHIODPgBan0LMkKtpxGxS22ANQ8rhevAgiyyevEr3AtDg=="
+}
