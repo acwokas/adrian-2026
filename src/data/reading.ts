@@ -1,9 +1,13 @@
 // Shared reading and listening details for /now and the homepage.
+// Covers come from Penguin UK, 100startup.com and Dan Brown’s press kit.
+import zeroToOneCover from '../assets/reading/zero-to-one.jpg';
+import startupCover from '../assets/reading/the-100-startup.jpg';
+import secretsCover from '../assets/reading/the-secret-of-secrets.jpg';
 export const currentBooks = [
-  { title: 'Zero to One', author: 'Peter Thiel' },
-  { title: 'The $100 Startup', author: 'Chris Guillebeau' },
+  { title: 'Zero to One', author: 'Peter Thiel', cover: zeroToOneCover, infoUrl: 'https://www.penguin.co.uk/books/419711/zero-to-one-by-masters-peter-thiel-with-blake/9780753555200' },
+  { title: 'The $100 Startup', author: 'Chris Guillebeau', cover: startupCover, infoUrl: 'https://www.100startup.com/' },
 ];
-export const festiveBook = { title: 'The Secret of Secrets', author: 'Dan Brown' };
+export const festiveBook = { title: 'The Secret of Secrets', author: 'Dan Brown', cover: secretsCover, infoUrl: 'https://www.penguinrandomhouse.com/books/670325/the-secret-of-secrets-by-dan-brown/hardcover/' };
 
 export const podcasts = [
   { name: 'The Rest Is Politics', url: 'https://therestispolitics.com/' },
