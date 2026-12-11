@@ -62,14 +62,16 @@ const nowJsonLd = {
     <div class="container">
       <div class="eyebrow">04 / On my bookshelf</div><h2>Reading.</h2>
       <div class="prose">
+        <p class="quiet reading-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
         <ul class="reading-shelf" aria-label="My current reading">
           {[...currentBooks, festiveBook].map(book => (
             <li>
               <Image src={book.cover} alt="" width={144} format="webp" loading="lazy" decoding="async" />
               <div>
                 {book === festiveBook && <span class="reading-label">Festive reading</span>}
-                <a href={book.infoUrl}><em>{book.title}</em></a>
+                <em>{book.title}</em>
                 <span class="reading-author">by {book.author}</span>
+                <a class="reading-shop" href={book.affiliateUrl} rel="sponsored" aria-label={`View ${book.title} on Amazon Singapore (affiliate link)`}>View on Amazon.sg</a>
               </div>
             </li>
           ))}
@@ -114,7 +116,8 @@ const nowJsonLd = {
   .reading-shelf { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; }
   .reading-shelf li { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line, #A5B4C7); }
   .reading-shelf img { display: block; width: 72px; height: 108px; object-fit: contain; object-position: center; }
-  .reading-shelf a { font-weight: 650; text-underline-offset: 3px; }
+  .reading-shelf em { font-weight: 650; }
+  .reading-shop { display: inline-block; margin-top: 6px; text-underline-offset: 3px; font-size: .9em; }
   .reading-author { display: block; }
   .reading-label { display: block; font-size: .77em; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
 
