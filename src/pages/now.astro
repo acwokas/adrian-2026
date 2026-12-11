@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { lastUpdated, lastUpdatedHuman } from '../data/now';
+import { lastUpdated, lastUpdatedHuman, dareUrl } from '../data/now';
 import { PERSON_ID } from '../data/person';
-import { currentBooks, magazines, podcasts, regularAuthor, currentMusic } from '../data/reading';
+import { currentBooks, festiveBook, podcasts, regularAuthor, currentMusic } from '../data/reading';
 
 const title = 'Adrian Watkins | What I’m Working on Now';
-const description = 'Adrian Watkins’s current work, reading and interests: commercial leadership, data protection, democratising.ai and mentoring, from his home in Singapore.';
+const description = 'What Adrian Watkins is working on and reading in Singapore: BuildWithDare, commercial leadership, data protection and mentoring.';
 const nowJsonLd = {
   '@context': 'https://schema.org', '@type': 'WebPage',
   name: 'What Adrian Watkins is working on now', url: 'https://adrianwatkins.com/now',
@@ -29,7 +29,7 @@ const nowJsonLd = {
       <div class="eyebrow">01 / In practice</div><h2>Leading.</h2>
       <div class="prose">
         <p>I lead commercial operations and governance across <a href="https://sqreem.com" target="_blank" rel="noopener noreferrer">SQREEM Technologies</a>, working across markets to connect strategy with everyday execution.</p>
-        <p>My recently formalised responsibilities as the Data Protection Officer (DPO) build on work I have been doing over the past year. Right now, I’m spending considerable time with official papers and decisions on data privacy across the EU, US and Australia, understanding what they mean for product, commercial and operational decisions across jurisdictions.</p>
+        <p>I’m also the Data Protection Officer (DPO). A big part of that work is translating changes in privacy rules into decisions about what we build, sell and operate.</p>
       </div>
     </div>
   </section>
@@ -38,7 +38,7 @@ const nowJsonLd = {
     <div class="container">
       <div class="eyebrow">02 / In the making</div><h2>Building.</h2>
       <div class="prose">
-        <p>I’m applying AI transformation in my independent portfolio, improving shared workflows, clarifying where human review is needed and checking how reliably services run. This work includes DARE, the shared publishing and data platform behind <a href="https://democratising.ai" target="_blank" rel="noopener noreferrer">democratising.ai</a>, along with the publications, data services and tools it supports.</p>
+        <p>I’m putting the finishing touches to <a href={dareUrl}>BuildWithDare</a>, my publishing platform. I’m using my own sites to test how it fits into the day-to-day work of running a publication: deciding what to write, getting it out and seeing what readers come back for.</p>
         <p>A particular focus is taking <a href="https://urbandogowner.com" target="_blank" rel="noopener noreferrer">Urban Dog Owner</a> further: making it more useful for people navigating life with a dog in Singapore, from adoption and everyday care to discovering places together, and helping local businesses connect with customers who will appreciate what they offer.</p>
         <p>I’m also refining how I explain <a href="/edge">EDGE</a> and help people put it into practice. The framework brings structure to business thinking and decisions, with AI-powered tools supporting exploration, preparation and reflection.</p>
       </div>
@@ -51,7 +51,6 @@ const nowJsonLd = {
       <div class="prose">
         <p>My involvement with <a href="https://www.ggef.com/sdgopenhack" target="_blank" rel="noopener noreferrer">SDG Open Hack</a> is growing. After mentoring at the Social Impact Catalyst edition on 12 September and Nanyang Polytechnic on 23 September, I judged the NUS Campus Edition in Singapore on 10 October. The creative and energetic pitches explored practical ways to tackle sustainability challenges. <a href="/events/sdg-open-hack-nus-2026">Read my reflection and see the event photos.</a></p>
         <p>HydraCool, the team I mentored through Social Impact Catalyst, won the Grand Finale on 24 October. I’m delighted for them. The achievement is theirs, and it has been a pleasure to support them along the way. <a href="/singapore#sdg-open-hack-grand-finale">See the award photograph</a> and <a href="/writing/friday-frame/2026-10-30-where-will-experience-come-from">read my Friday Frame on mentoring and experience</a>.</p>
-        <p>Next, I’m preparing a confirmed guest lecture for NUS Social Impact Catalyst on Monday 16 November. The focus is problem validation, product-market fit and practical pitching advice. I’m developing the session now. <a href="/speaking">See the speaking calendar.</a></p>
         <p>Alongside my Singapore commitments, I continue supporting founders across the region. In September, I joined the kickoff as one of the mentors for the ASEAN Foundation’s <a href="https://aseanfoundation.org/programme/asean-supporting-our-artisans-and-retailers-together/" target="_blank" rel="noopener noreferrer">ASEAN SOAR Together programme</a>, supporting small businesses across Southeast Asia.</p>
         <p><a href="/singapore">My contribution in Singapore</a></p>
       </div>
@@ -62,12 +61,10 @@ const nowJsonLd = {
     <div class="container">
       <div class="eyebrow">04 / On my bookshelf</div><h2>Reading.</h2>
       <div class="prose">
-        <p>On my current reading pile: {currentBooks.map((book, index) => (
-          <Fragment>{index > 0 && ' and '}{book.affiliateUrl ? <a href={book.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer"><em>{book.title}</em></a> : <em>{book.title}</em>} by {book.author}</Fragment>
+        <p>I’m reading {currentBooks.map((book, index) => (
+          <Fragment>{index > 0 && ' and '}<em>{book.title}</em> by {book.author}</Fragment>
         ))}.</p>
-        {currentBooks.some(book => book.affiliateUrl) && <p class="quiet">As an Amazon Associate I earn from qualifying purchases.</p>}
-        <p>For current affairs and opinion, I read <a href={magazines[0].url} target="_blank" rel="noopener noreferrer"><em>{magazines[0].name}</em></a> and <a href={magazines[1].url} target="_blank" rel="noopener noreferrer"><em>{magazines[1].name}</em></a>. For chuckles, <a href={magazines[2].url} target="_blank" rel="noopener noreferrer"><em>{magazines[2].name}</em></a>.</p>
-        <p>Alongside those, I’m neck-deep in official data privacy papers from the EU, US and Australia. Different reading, equally capable of keeping me occupied.</p>
+        <p>For some festive reading: <em>{festiveBook.title}</em> by {festiveBook.author}.</p>
       </div>
     </div>
   </section>

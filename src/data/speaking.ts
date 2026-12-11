@@ -36,10 +36,10 @@ export const speakingEntries: SpeakingEntry[] = [
     when: 'Monday 16 November 2026 · NUS Social Impact Catalyst',
     date: '2026-11-16',
     titleHtml: 'Guest lecture: problem validation and product-market fit.',
-    bodyHtml: 'Confirmed guest lecture for NUS Social Impact Catalyst. Sharing practical perspectives on understanding users, testing a problem, finding product-market fit and pitching an idea clearly. The session is in development.',
+    bodyHtml: 'NUS Social Impact Catalyst session on understanding users, testing a problem, finding product-market fit and pitching an idea clearly.',
     homepage: {
       titleHtml: 'NUS Social Impact Catalyst guest lecture.',
-      bodyHtml: 'Confirmed for Monday 16 November. A practical session on problem validation, product-market fit and pitching, with the content in development.',
+      bodyHtml: 'A practical session on problem validation, product-market fit and pitching.',
     },
   },
   {
