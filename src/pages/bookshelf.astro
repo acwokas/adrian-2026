@@ -7,24 +7,37 @@ import { bookshelf } from '../data/bookshelf';
 const title = 'Adrian’s Bookshelf | Adrian Watkins';
 const description = 'A reading list for people building businesses and running teams: brand strategy, better decisions, practical AI and making time for work that matters.';
 const booksNow = [...currentBooks, festiveBook];
+const coverFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/bookshelf/*.{jpg,png,webp}', { eager: true });
+const coverKeys: Record<string, string> = {
+  'Dim Sum Strategy': 'dim-sum-strategy', 'The Friction Project': 'friction-project',
+  'The Unaccountability Machine': 'unaccountability-machine', 'The Thinking Machine': 'thinking-machine',
+  'Co-Intelligence': 'co-intelligence', 'Tiny Experiments': 'tiny-experiments',
+  'Slow Productivity': 'slow-productivity', 'Leadership Intelligence': 'leadership-intelligence',
+};
+const covers = Object.fromEntries(Object.entries(coverFiles).map(([path, asset]) =>
+  [path.split('/').at(-1)?.replace(/\.[^.]+$/, ''), asset.default]
+));
 ---
-<BaseLayout title={title} description={description} current="writing">
+<BaseLayout title={title} description={description} current="bookshelf">
   <div class="shelf-page">
     <section class="container shelf-intro">
       <p class="eyebrow"><a href="/writing">Writing</a> / Reading list</p>
       <h1>Adrian’s Bookshelf</h1>
       <p class="lede">Books for building businesses, running teams and making better decisions. A few recent picks, an older one worth finding, and something for when the laptop’s shut.</p>
+      <p class="shelf-jumps"><a href="#business-books">Browse the business shelf ↓</a><a href="/useful-tools">Useful Tools →</a></p>
     </section>
     <section class="container shelf-section" aria-labelledby="currently-reading">
       <p class="eyebrow">01 / Currently reading</p>
       <h2 id="currently-reading">On my desk</h2>
       <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases.</p>
       <ul class="shelf-current">
-        {booksNow.map(book => (
-          <li>
-            <Image src={book.cover} alt="" width={144} format="webp" loading="lazy" decoding="async" />
-            <div>
-              {book === festiveBook && <span class="eyebrow">Festive reading</span>}
+        {booksNow.map((book, i) => (
+          <li class={`hero-book hero-book--${i + 1}`}>
+            <div class="hero-cover">
+              <Image src={book.cover} alt="" width={360} widths={[220, 320, 440]} sizes="(max-width: 700px) 156px, 196px" format="webp" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            </div>
+            <div class="hero-book-copy">
+              <span class="eyebrow">{book === festiveBook ? 'Festive reading' : i === 0 ? 'Startups and strategy' : 'Building a business'}</span>
               <h3>{book.title}</h3>
               <p>{book.author}</p>
               <a href={book.affiliateUrl} rel="sponsored" aria-label={`View ${book.title} on Amazon Singapore (affiliate link)`}>View on Amazon.sg</a>
@@ -38,15 +51,21 @@ const booksNow = [...currentBooks, festiveBook];
       <h2 id="business-books">Worth a look</h2>
       <p class="section-intro">Pick the book that helps with a problem you actually have. Most are recent; the first is an older wildcard.</p>
       <ul class="shelf-list">
-        {bookshelf.map(book => (
-          <li class:list={[{ 'shelf-featured': book.featured }]}>
+        {bookshelf.map((book, i) => {
+          const cover = covers[coverKeys[book.title]];
+          return <li class:list={['shelf-entry', { 'shelf-featured': book.featured }]}>
+            <div class={`shelf-art shelf-art--${i % 4}`} aria-hidden="true">
+              {cover ? <Image src={cover} alt="" width={180} format="webp" loading="lazy" decoding="async" /> : <span class="shelf-index"><small>{book.shelf}</small>{String(i + 1).padStart(2, '0')}</span>}
+            </div>
+            <div class="shelf-entry-copy">
             <p class="eyebrow">{book.featured ? 'The wildcard · ' : ''}{book.shelf} · {book.year}</p>
             <h3><a href={book.url}>{book.title}</a></h3>
             <p class="book-author">{book.author}</p>
             <p>{book.note}</p>
             {book.affiliateUrl && <a class="shelf-shop" href={book.affiliateUrl} data-book-source={book.url} rel="sponsored" aria-label={`View ${book.title} on Amazon Singapore (affiliate link)`}>Amazon.sg <span>(affiliate link)</span></a>}
-          </li>
-        ))}
+            </div>
+          </li>;
+        })}
       </ul>
     </section>
     <section class="container shelf-section shelf-tools" aria-labelledby="put-it-to-work">
@@ -58,26 +77,44 @@ const booksNow = [...currentBooks, festiveBook];
   </div>
 </BaseLayout>
 <style>
-  .shelf-page { padding: 58px 0 84px; }
+  .shelf-page { padding: 56px 0 84px; }
   .shelf-intro h1 { margin: 14px 0 18px; }
   .shelf-intro .lede { max-width: 720px; }
+  .shelf-jumps { display: flex; flex-wrap: wrap; gap: 12px 24px; }
   .shelf-section { margin-top: 44px; }
   .shelf-section h2 { margin: 12px 0 14px; font-size: clamp(30px, 4vw, 42px); }
   .section-intro, .shelf-tools > p { max-width: 68ch; }
   .affiliate-note { color: var(--muted); font-size: 14px; margin-bottom: 15px; }
-  .shelf-current, .shelf-list { display: grid; gap: 16px 28px; margin: 0; padding: 0; list-style: none; }
+  .shelf-current, .shelf-list { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
   .shelf-current { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .shelf-current li { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 15px; align-items: center; border: 1px solid var(--rule); padding: 14px; }
-  .shelf-current img { display: block; width: 66px; height: 100px; object-fit: contain; }
-  .shelf-current h3, .shelf-list h3 { margin: 2px 0; font-size: 21px; line-height: 1.2; }
-  .shelf-current p, .shelf-list p { margin: 8px 0; }
+  .hero-book { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--rule); min-width: 0; background: #fff; }
+  .hero-cover { display: grid; place-items: center; padding: 24px 14px; background: #e2ebf9; }
+  .hero-book--2 .hero-cover { background: #f4e8d7; }
+  .hero-book--3 .hero-cover { background: #e2e9e4; }
+  .hero-cover img { display: block; width: min(100%, 196px); height: 276px; object-fit: contain; filter: drop-shadow(7px 9px 8px #192c4240); }
+  .hero-book-copy { padding: 19px 20px 24px; }
+  .hero-book h3 { margin: 8px 0 3px; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15; }
+  .hero-book p, .shelf-list p { margin: 8px 0; }
   .shelf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .shelf-list li { padding: 18px 16px; border-top: 1px solid var(--rule); }
+  .shelf-entry { display: grid; grid-template-columns: minmax(82px, 112px) minmax(0, 1fr); gap: 18px; padding: 14px; border: 1px solid var(--rule); align-items: start; background: #fff; }
   .shelf-list .shelf-featured { background: #eaf0f8; }
+  .shelf-art { display: grid; place-items: center; background: #e6edf8; min-height: 132px; padding: 9px; }
+  .shelf-art--1 { background: #f4e8d7; } .shelf-art--2 { background: #e2e9e4; } .shelf-art--3 { background: #e9e5f2; }
+  .shelf-art img { display: block; width: 100%; height: 132px; object-fit: contain; filter: drop-shadow(2px 4px 3px #192c4238); }
+  .shelf-index { display: block; font-size: 32px; font-weight: 700; line-height: 1.05; }
+  .shelf-index small { display: block; margin-bottom: 5px; font-size: 11px; font-weight: 650; }
+  .shelf-entry h3 { margin: 2px 0; font-size: 21px; line-height: 1.2; }
   .book-author { color: var(--muted); }
   .shelf-shop { font-size: 14px; }
   .shelf-shop span { color: var(--muted); }
   a { text-underline-offset: 3px; }
-  @media (max-width: 925px) { .shelf-current { grid-template-columns: 1fr; } }
-  @media (max-width: 650px) { .shelf-list { grid-template-columns: 1fr; } .shelf-page { padding-top: 36px; } }
+  @media (max-width: 900px) { .shelf-list { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) {
+    .shelf-current { grid-template-columns: 1fr; }
+    .hero-book { grid-template-columns: minmax(120px, 42%) minmax(0, 1fr); grid-template-rows: auto; align-items: stretch; }
+    .hero-cover { padding: 14px 10px; }
+    .hero-cover img { width: min(100%, 156px); height: 200px; }
+    .hero-book-copy { align-self: center; padding: 15px; }
+    .shelf-page { padding-top: 36px; }
+  }
 </style>

@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const tools = [
-  { id:'edge-worksheet', title:'EDGE decision worksheet', text:'For a decision that keeps going round in circles. Put the evidence, choices and next step on one page.', href:'/documents/EDGE-Decision-Worksheet.pdf', action:'Download worksheet (PDF)', download:true },
-  { id:'meeting-brief', title:'One-page meeting brief', text:'Set out the decision, the options and what you need from each person before you all get in the room.', href:'/documents/meeting-brief.txt', action:'Download meeting brief (text)', download:true },
-  { id:'decision-log', title:'Decision log', text:'Record what was decided, why, who owns it and what would make you revisit it.', href:'/documents/decision-log.txt', action:'Download decision log (text)', download:true },
-  { id:'edge-working-brief', title:'EDGE working brief', text:'Work through a decision step by step, from gathering evidence to deciding who does what.', href:'https://democratising.ai/tools/edge-journey', action:'Open the working brief', download:false },
-  { id:'before-you-send', title:'Before You Send', text:'Review a tricky message and compare a suggested revision with your original before you send it.', href:'https://democratising.ai/tools/before-you-send', action:'Open Before You Send', download:false },
+  { id:'edge-worksheet', motif:['Evidence','Options','Decision'], title:'EDGE decision worksheet', text:'For a decision that keeps going round in circles. Put the evidence, choices and next step on one page.', href:'/documents/EDGE-Decision-Worksheet.pdf', action:'Download worksheet (PDF)', download:true },
+  { id:'meeting-brief', motif:['Outcome','Options','Owner'], title:'One-page meeting brief', text:'Set out the decision, the options and what you need from each person before you all get in the room.', href:'/documents/meeting-brief.txt', action:'Download meeting brief (text)', download:true },
+  { id:'decision-log', motif:['Decision','Why','Review'], title:'Decision log', text:'Record what was decided, why, who owns it and what would make you revisit it.', href:'/documents/decision-log.txt', action:'Download decision log (text)', download:true },
+  { id:'edge-working-brief', motif:['Evaluate','Define','Govern','Elevate'], title:'EDGE working brief', text:'Work through a decision step by step, from gathering evidence to deciding who does what.', href:'https://democratising.ai/tools/edge-journey', action:'Open the working brief', download:false },
+  { id:'before-you-send', motif:['Original','Revision','Compare'], title:'Before You Send', text:'Review a tricky message and compare a suggested revision with your original before you send it.', href:'https://democratising.ai/tools/before-you-send', action:'Open Before You Send', download:false },
 ];
 ---
 <BaseLayout title="Useful Tools | Adrian Watkins" description="Free templates and tools for clearer decisions, shorter meetings and better messages.">
@@ -15,12 +15,15 @@ const tools = [
       <h1>Useful Tools</h1>
       <p class="lede">Free, practical tools for getting a decision made, making a meeting worth having or writing a message you won’t regret.</p>
       <ul class="tools-list">
-        {tools.map(tool => (
-          <li>
+        {tools.map((tool, i) => (
+          <li class={`tool-card tool-card--${i % 3}`}>
+            <div class="tool-visual" aria-hidden="true"><div class="tool-paper"><b>{tool.download ? 'Template' : 'Interactive'}</b>{tool.motif.map(step => <span>{step}</span>)}</div></div>
+            <div class="tool-copy">
             <p class="eyebrow">{tool.download ? 'Template' : 'Interactive tool'}</p>
             <h2>{tool.title}</h2>
             <p>{tool.text}</p>
             <a href={tool.href} download={tool.download || undefined} data-aw-resource={tool.id}>{tool.action} →</a>
+            </div>
           </li>
         ))}
       </ul>
@@ -29,7 +32,14 @@ const tools = [
 </BaseLayout>
 <style>
   .tools-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 36px; padding: 0; margin: 42px 0 0; }
-  .tools-list li { padding: 20px 0; border-top: 1px solid var(--rule); min-width: 0; }
+  .tool-card { display: grid; grid-template-columns: minmax(98px, 30%) minmax(0, 1fr); border: 1px solid var(--rule); min-width: 0; background: #fff; }
+  .tool-visual { display: grid; place-items: center; background: #e7eefb; padding: 12px 7px; }
+  .tool-card--1 .tool-visual { background: #f4e8d7; }
+  .tool-card--2 .tool-visual { background: #e2e9e4; }
+  .tool-paper { width: min(100%, 116px); border: 1px solid #cad6e6; box-shadow: 3px 6px 12px #2436541a; padding: 10px 8px; background: #fff; color: #233c63; line-height: 1.23; font-size: 10px; }
+  .tool-paper b { display: block; padding-bottom: 5px; border-bottom: 2px solid #214fe6; font-size: 11px; }
+  .tool-paper span { display: block; margin-top: 6px; padding-bottom: 3px; border-bottom: 1px solid #dee6f0; }
+  .tool-copy { padding: 15px 18px 21px; }
   .tools-list h2 { margin: 6px 0 12px; font-size: clamp(25px, 3vw, 36px); }
   .tools-list a { text-underline-offset: 3px; }
   @media (max-width: 650px) { .tools-list { grid-template-columns: 1fr; gap: 10px; } }
