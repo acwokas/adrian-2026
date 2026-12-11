@@ -77,11 +77,12 @@ const covers = Object.fromEntries(Object.entries(coverFiles).map(([path, asset])
   </div>
 </BaseLayout>
 <style>
-  .shelf-page { padding: 56px 0 84px; }
+  .shelf-page { padding: 24px 0 60px; }
+  .shelf-page > section { padding-block: 28px 24px; }
   .shelf-intro h1 { margin: 14px 0 18px; }
   .shelf-intro .lede { max-width: 720px; }
   .shelf-jumps { display: flex; flex-wrap: wrap; gap: 12px 24px; }
-  .shelf-section { margin-top: 44px; }
+  .shelf-section { margin-top: 16px; }
   .shelf-section h2 { margin: 12px 0 14px; font-size: clamp(30px, 4vw, 42px); }
   .section-intro, .shelf-tools > p { max-width: 68ch; }
   .affiliate-note { color: var(--muted); font-size: 14px; margin-bottom: 15px; }
@@ -115,6 +116,7 @@ const covers = Object.fromEntries(Object.entries(coverFiles).map(([path, asset])
     .hero-cover { padding: 14px 10px; }
     .hero-cover img { width: min(100%, 156px); height: 200px; }
     .hero-book-copy { align-self: center; padding: 15px; }
-    .shelf-page { padding-top: 36px; }
+    .shelf-page { padding-top: 10px; }
+    .shelf-page > section { padding-block: 19px 17px; }
   }
 </style>
