@@ -3,14 +3,11 @@
 import zeroToOneCover from '../assets/reading/zero-to-one.jpg';
 import startupCover from '../assets/reading/the-100-startup.jpg';
 import secretsCover from '../assets/reading/the-secret-of-secrets.jpg';
-const associatesId = 'adrianwatki00-22';
-const amazonBook = (asin: string) => `https://www.amazon.sg/dp/${asin}?tag=${associatesId}`;
-
 export const currentBooks = [
-  { title: 'Zero to One', author: 'Peter Thiel', cover: zeroToOneCover, affiliateUrl: amazonBook('0753555204') },
-  { title: 'The $100 Startup', author: 'Chris Guillebeau', cover: startupCover, affiliateUrl: amazonBook('0307951529') },
+  { title: 'Zero to One', author: 'Peter Thiel', cover: zeroToOneCover, affiliateUrl: 'https://link.amazon/B03bJRsfd' },
+  { title: 'The $100 Startup', author: 'Chris Guillebeau', cover: startupCover, affiliateUrl: 'https://link.amazon/B06Kj3CAH' },
 ];
-export const festiveBook = { title: 'The Secret of Secrets', author: 'Dan Brown', cover: secretsCover, affiliateUrl: amazonBook('0385546890') };
+export const festiveBook = { title: 'The Secret of Secrets', author: 'Dan Brown', cover: secretsCover, affiliateUrl: 'https://www.amazon.sg/dp/0385546890?tag=adrianwatki00-22' };
 
 export const podcasts = [
   { name: 'The Rest Is Politics', url: 'https://therestispolitics.com/' },
