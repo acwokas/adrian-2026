@@ -5,26 +5,12 @@ interface Props {
 const { current = '' } = Astro.props;
 
 const links = [
-  { href: '/', label: 'Welcome', key: 'home' },
   { href: '/about', label: 'About', key: 'about' },
   { href: '/work', label: 'Leadership work', key: 'work' },
-  { href: '/writing', label: 'Writing', key: 'writing', mobileHidden: true },
-  { href: '/bookshelf', label: 'Bookshelf', key: 'bookshelf', mobileHidden: true },
-  { href: '/speaking', label: 'Speaking', key: 'speaking', mobileHidden: true },
-  { href: '/singapore', label: 'Singapore', key: 'singapore', mobileHidden: true },
-  { href: '/edge', label: 'EDGE', key: 'edge' },
-  { href: '/now', label: '/now', key: 'now', mobileHidden: true },
-  { href: '/contact', label: 'Contact', key: 'contact' },
-];
-
-const mobileLinks = [
-  { href: '/', label: 'Welcome', key: 'home' },
-  { href: '/about', label: 'About', key: 'about' },
-  { href: '/work', label: 'Leadership work', key: 'work' },
+  { href: '/singapore', label: 'Singapore', key: 'singapore' },
+  { href: '/speaking', label: 'Speaking', key: 'speaking' },
   { href: '/writing', label: 'Writing', key: 'writing' },
   { href: '/bookshelf', label: 'Bookshelf', key: 'bookshelf' },
-  { href: '/speaking', label: 'Speaking', key: 'speaking' },
-  { href: '/singapore', label: 'Singapore', key: 'singapore' },
   { href: '/edge', label: 'EDGE', key: 'edge' },
   { href: '/now', label: '/now', key: 'now' },
   { href: '/contact', label: 'Contact', key: 'contact' },
@@ -33,14 +19,14 @@ const mobileLinks = [
 
 <header class="topbar">
   <div class="container row">
-    <a class="wordmark" href="/">Adrian Watkins<span class="dot">.</span></a>
+    <a class="wordmark" href="/" aria-label="Adrian Watkins home" aria-current={current === 'home' ? 'page' : undefined}>Adrian Watkins<span class="dot">.</span></a>
     <nav class="primary" aria-label="Primary">
       <ul>
         {links.map((link) => (
-          <li class={link.mobileHidden ? 'hide-mobile' : ''}>
+          <li>
             <a
               href={link.href}
-              class={current === link.key ? 'active' : ''}
+              class:list={[{ active: current === link.key, 'nav-contact': link.key === 'contact' }]}
               aria-current={current === link.key ? 'page' : undefined}
             >{link.label}</a>
           </li>
@@ -62,11 +48,11 @@ const mobileLinks = [
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
     <div class="container">
       <ul>
-        {mobileLinks.map((link) => (
+        {links.map((link) => (
           <li>
             <a
               href={link.href}
-              class={current === link.key ? 'active' : ''}
+              class:list={[{ active: current === link.key, 'nav-contact': link.key === 'contact' }]}
               aria-current={current === link.key ? 'page' : undefined}
             >{link.label}</a>
           </li>
@@ -75,6 +61,16 @@ const mobileLinks = [
     </div>
   </nav>
 </header>
+
+<style>
+  .primary a.nav-contact {
+    border-inline-start: 1px solid var(--rule);
+    padding-inline-start: 16px;
+    color: var(--accent);
+    font-weight: 650;
+  }
+  .mobile-menu a.nav-contact { color: var(--accent); font-weight: 650; }
+</style>
 
 <script is:inline>
   (function () {
