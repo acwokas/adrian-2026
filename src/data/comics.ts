@@ -1,3 +1,4 @@
+import christmasComic from '../assets/comics/2026-12-18-santa-installed-ai.png';
 import mediaPlanComic from '../assets/comics/2026-12-11-the-rules-changed-did-the-media-plan.png';
 import appsComic from '../assets/comics/2026-12-04-everyone-built-an-app.png';
 import returnsComic from '../assets/comics/2026-11-27-the-bot-bought-the-shoes.png';
@@ -10,6 +11,19 @@ import experienceComic from '../assets/comics/2026-10-30-where-will-experience-c
 // Register approved final artwork here without changing the reviewed article.
 // Titles, dates, summaries and publication state come from Friday Frame.
 const comicArtwork = [
+  {
+    frameId: '2026-12-18-santa-installed-ai',
+    image: christmasComic,
+    alt: 'Six-panel Friday Frame Christmas comic. Santa uses AI to wrap the presents, but Finance, Compliance and IT hold up the sleigh until January.',
+    panels: [
+      'Santa tells the elves that they are doing Christmas with AI.',
+      'The robot announces that all the presents are ready in record time.',
+      'Finance asks whether the budget has been approved.',
+      'Compliance still needs reindeer risk assessments.',
+      'IT says Rudolph has not completed his security training.',
+      'Santa puts his head in his hand as the robot estimates approval on 6 January.',
+    ],
+  },
   {
     frameId: '2026-12-11-the-rules-changed-did-the-media-plan',
     image: mediaPlanComic,
