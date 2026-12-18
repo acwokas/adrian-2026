@@ -8,6 +8,9 @@ const publishers = Object.freeze({
   'ai-in-arabia': ['aiinarabia.com','AI in Arabia'],
   payline: ['payline.sg','PayLine'],
   coewatch: ['coewatch.sg','COEwatch'],
+  hdbhood: ['hdbhood.sg','HDBhood'],
+  duedate: ['duedate.sg','DueDate'],
+  tradechecked: ['tradechecked.sg','TradeChecked'],
 });
 const index = new URL('../src/data/cross-posts.json', import.meta.url);
 const args = process.argv.slice(2);
@@ -25,14 +28,14 @@ function checkedPath(input, host, permitAlias=false) {
   const url = new URL(input);
   assert.equal(url.origin, 'https://' + host);
   assert(!url.username && !url.password && !url.search && !url.hash);
-  const segment = host.startsWith('aiin') ? (permitAlias?'(?:opinion|essays)':'opinion') : 'analysis';
+  const segment = host.startsWith('aiin') ? (permitAlias?'(?:opinion|essays)':'opinion') : ['hdbhood.sg','duedate.sg','tradechecked.sg'].includes(host) ? 'guides' : 'analysis';
   assert.match(url.pathname, new RegExp('^/'+segment+'/[a-z0-9]+(?:-[a-z0-9]+)*$'));
   return url;
 }
 function inspectRegistry(snapshot) {
   assert(publishedDate(snapshot.updated_at));
   assert(cleanText(snapshot.selection));
-  assert(snapshot.entries.length >= 5 && snapshot.entries.length <= 8);
+  assert(snapshot.entries.length >= 5 && snapshot.entries.length <= 12);
   const seen = new Set();
   for (const item of snapshot.entries) {
     assert(Object.hasOwn(publishers,item.source), 'Unknown publication');
@@ -43,7 +46,9 @@ function inspectRegistry(snapshot) {
     assert.equal(url.pathname.split('/').at(-1),item.slug);
     assert(!seen.has(url.href),'Duplicate canonical');
     seen.add(url.href);
-    assert(publishedDate(item.published_at),'Invalid or future publication date');
+    assert(publishedDate(item.published_at) || (item.source === 'hdbhood' && item.published_at === null && !item.updated_at),'Invalid or future publication date');
+    if (item.updated_at) assert(publishedDate(item.updated_at) && Date.parse(item.updated_at) >= Date.parse(item.published_at), 'Invalid revision date');
+    if (Object.hasOwn(item, 'featured')) assert.equal(typeof item.featured, 'boolean');
     for (const key of ['title','excerpt','topic']) assert(cleanText(item[key]), 'Invalid card '+key);
   }
 }
@@ -109,7 +114,7 @@ function inspectArticle(html,url,host) {
 const snapshot=JSON.parse(await readFile(index,'utf8'));
 inspectRegistry(snapshot);
 if (!args.length) {
-  console.log('Selected Writing registry passed: '+snapshot.entries.length+' unique dated canonical entries.');
+  console.log('Selected Writing registry passed: '+snapshot.entries.length+' unique canonical entries.');
 } else {
   for (const [source,[host]] of Object.entries(publishers).filter(([key])=>key.startsWith('ai-in-'))) {
     const verified=[]; const held=[];

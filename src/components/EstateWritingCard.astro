@@ -1,0 +1,30 @@
+---
+interface Props {
+  item: {topic: string; site_name: string; published_at: string | null; updated_at?: string; canonical_url: string; title: string; excerpt: string};
+}
+const {item: p} = Astro.props;
+const formatDate = (value: string) => new Date(value).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Singapore' });
+---
+<article class="estate-article">
+  <p class="estate-topic">{p.topic}</p>
+  <div class="estate-meta">
+    <span>{p.site_name}</span>
+    {p.published_at && <time datetime={p.published_at}>{formatDate(p.published_at)}</time>}
+    {p.updated_at && <span class="estate-updated">Updated <time datetime={p.updated_at}>{formatDate(p.updated_at)}</time></span>}
+  </div>
+  <h3><a href={p.canonical_url} target="_blank" rel="noopener noreferrer">{p.title}</a></h3>
+  <p class="estate-excerpt">{p.excerpt}</p>
+  <a class="estate-read" href={p.canonical_url} target="_blank" rel="noopener noreferrer">Read on {p.site_name}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+</article>
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .estate-topic { margin: 0 0 12px; color: var(--accent); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 650; }
+  .estate-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; font-size: 12px; line-height: 1.7; color: var(--muted); margin-bottom: 14px; }
+  .estate-meta > span { color: var(--ink); font-weight: 650; }
+  .estate-meta > .estate-updated { color: var(--muted); font-weight: 400; }
+  .estate-article h3 { font-size: clamp(24px, 2.4vw, 29px); margin-bottom: 16px; }
+  .estate-article h3 a { text-decoration: none; }
+  .estate-article h3 a:hover { text-decoration: underline; }
+  .estate-excerpt { font-size: 15px; line-height: 1.8; margin: 0 0 18px; }
+  .estate-read { font-size: 13px; font-weight: 600; }
+</style>

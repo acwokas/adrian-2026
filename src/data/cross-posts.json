@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04",
-  "selection": "Selected pieces personally bylined Adrian Watkins, checked on 4 December 2026. Original publication dates and canonical destinations retained.",
+  "updated_at": "2026-12-18",
+  "selection": "A hand-picked reading list. Byline and canonical links were checked on 18 December 2026. Publication and revision dates are shown only where the original supplies them.",
   "entries": [
     {
       "slug": "what-backs-an-ai-health-claim-in-europe-2026-11-22",
@@ -59,14 +59,15 @@
     },
     {
       "slug": "the-nine-thousand-ceiling",
-      "title": "The nine thousand dollar early-career job, and what it usually is",
-      "excerpt": "What high-paying early-career job adverts reveal when you read the role titles as carefully as the salary figures.",
+      "title": "S$9,000 adverts with low stated experience requirements",
+      "excerpt": "What high-paying job adverts with low stated experience requirements can show, and why their job titles still need a closer look.",
       "published_at": "2026-08-29",
       "source": "payline",
       "site_name": "PayLine",
       "topic": "Work & pay",
       "author": "Adrian Watkins",
-      "canonical_url": "https://payline.sg/analysis/the-nine-thousand-ceiling"
+      "canonical_url": "https://payline.sg/analysis/the-nine-thousand-ceiling",
+      "updated_at": "2026-12-18T00:00:42.543Z"
     },
     {
       "slug": "ev-registrations-2026",
@@ -78,6 +79,52 @@
       "topic": "Cars & city life",
       "author": "Adrian Watkins",
       "canonical_url": "https://coewatch.sg/analysis/ev-registrations-2026"
+    },
+    {
+      "slug": "check-a-resale-flat",
+      "title": "What did a flat like this actually sell for?",
+      "excerpt": "How to compare registered HDB sales by block, flat type, floor and remaining lease before putting too much weight on an asking price.",
+      "published_at": null,
+      "source": "hdbhood",
+      "site_name": "HDBhood",
+      "topic": "Homes & neighbourhoods",
+      "author": "Adrian Watkins",
+      "canonical_url": "https://hdbhood.sg/guides/check-a-resale-flat",
+      "featured": true
+    },
+    {
+      "slug": "category-a-b-spread",
+      "title": "The Category A and B spread, exercise by exercise",
+      "excerpt": "What changes when you follow the gap between two COE categories instead of looking at each premium on its own.",
+      "published_at": "2026-08-11",
+      "source": "coewatch",
+      "site_name": "COEwatch",
+      "topic": "Cars & city life",
+      "author": "Adrian Watkins",
+      "canonical_url": "https://coewatch.sg/analysis/category-a-b-spread",
+      "updated_at": "2026-12-09"
+    },
+    {
+      "slug": "your-first-year-as-an-sme-founder",
+      "title": "Your first year as a Singapore SME founder",
+      "excerpt": "A practical guide to the decisions and obligations that arrive in a Singapore company’s first year.",
+      "published_at": "2026-08-08",
+      "source": "duedate",
+      "site_name": "DueDate",
+      "topic": "Business & operations",
+      "author": "Adrian Watkins",
+      "canonical_url": "https://duedate.sg/guides/your-first-year-as-an-sme-founder"
+    },
+    {
+      "slug": "red-flags-when-hiring-a-contractor",
+      "title": "Red flags when hiring a contractor in Singapore",
+      "excerpt": "Which public registers to check before you pay a deposit, and what those checks cannot tell you.",
+      "published_at": "2026-08-08",
+      "source": "tradechecked",
+      "site_name": "TradeChecked",
+      "topic": "Homes & practical guides",
+      "author": "Adrian Watkins",
+      "canonical_url": "https://tradechecked.sg/guides/red-flags-when-hiring-a-contractor"
     }
   ]
 }

@@ -5,6 +5,7 @@ import NotifySignup from '../../components/NotifySignup.astro';
 import { getCollection } from 'astro:content';
 import crossPostData from '../../data/cross-posts.json';
 import { PERSON_ID } from '../../data/person';
+import EstateWritingCard from '../../components/EstateWritingCard.astro';
 import ComicSpotlight from '../../components/ComicSpotlight.astro';
 import { getPublishedComics } from '../../data/comics';
 
@@ -56,7 +57,9 @@ type CrossPostEntry = {
   slug: string;
   title: string;
   excerpt: string;
-  published_at: string;
+  published_at: string | null;
+  updated_at?: string;
+  featured?: boolean;
   source: string;
   site_name: string;
   canonical_url: string;
@@ -66,7 +69,10 @@ type CrossPostEntry = {
 
 const crossPosts = (crossPostData.entries as CrossPostEntry[])
   .slice()
-  .sort((a, b) => b.published_at.localeCompare(a.published_at));
+  .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
+    (b.updated_at ?? b.published_at ?? '').localeCompare(a.updated_at ?? a.published_at ?? ''));
+const firstCrossPosts = crossPosts.slice(0, 8);
+const moreCrossPosts = crossPosts.slice(8);
 
 const writingJsonLd = {
   '@context': 'https://schema.org',
@@ -96,7 +102,8 @@ const selectedWritingJsonLd = {
       '@type': 'Article',
       headline: p.title,
       url: p.canonical_url,
-      datePublished: p.published_at,
+      ...(p.published_at ? { datePublished: p.published_at } : {}),
+      ...(p.updated_at ? { dateModified: p.updated_at } : {}),
       description: p.excerpt,
       author: { '@id': PERSON_ID },
       publisher: { '@type': 'Organization', name: p.site_name, url: new URL(p.canonical_url).origin },
@@ -146,24 +153,27 @@ const selectedWritingJsonLd = {
             <p class="eyebrow">A wider reading list</p>
             <h2 id="selected-writing-heading">Across my publications.</h2>
           </div>
-          <p class="aside">Selected writing on technology, work, data and everyday life. Each piece was published under my byline and links to its original home.</p>
+          <p class="aside">Selected writing on technology, work, data and everyday life. Personal bylines only, with links to the originals. A mix of recent pieces, updated analysis and practical guides.</p>
         </div>
         <ul class="estate-writing-list">
-          {crossPosts.map((p) => (
+          {firstCrossPosts.map((p) => (
             <li>
-              <article class="estate-article">
-                <p class="estate-topic">{p.topic}</p>
-                <div class="estate-meta">
-                  <span>{p.site_name}</span>
-                  <time datetime={p.published_at}>{new Date(p.published_at).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Singapore' })}</time>
-                </div>
-                <h3><a href={p.canonical_url} target="_blank" rel="noopener noreferrer">{p.title}</a></h3>
-                <p class="estate-excerpt">{p.excerpt}</p>
-                <a class="estate-read" href={p.canonical_url} target="_blank" rel="noopener noreferrer">Read on {p.site_name}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-              </article>
+              <EstateWritingCard item={p} />
             </li>
           ))}
         </ul>
+        {moreCrossPosts.length > 0 && (
+          <details class="estate-more">
+            <summary>More from my publications ({moreCrossPosts.length})</summary>
+            <ul class="estate-writing-list">
+              {moreCrossPosts.map((p) => (
+                <li>
+                  <EstateWritingCard item={p} />
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </section>
 
       <FridayFramePromo variant="hero" />
@@ -210,14 +220,7 @@ const selectedWritingJsonLd = {
   .estate-writing .section-head .aside { max-width: 470px; margin: 0; }
   .estate-writing-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; list-style: none; padding: 0; margin: 0; }
   .estate-writing-list > li { min-width: 0; border-top: 1px solid var(--rule-strong); padding: 28px 0 32px; }
-  .estate-topic { margin: 0 0 12px; color: var(--accent); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 650; }
-  .estate-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; font-size: 12px; line-height: 1.7; color: var(--muted); margin-bottom: 14px; }
-  .estate-meta > span { color: var(--ink); font-weight: 650; }
-  .estate-article h3 { font-size: clamp(24px, 2.4vw, 29px); margin-bottom: 16px; }
-  .estate-article h3 a { text-decoration: none; }
-  .estate-article h3 a:hover { text-decoration: underline; }
-  .estate-excerpt { font-size: 15px; line-height: 1.8; margin: 0 0 18px; }
-  .estate-read { font-size: 13px; font-weight: 600; }
+  .estate-more > summary { cursor: pointer; font-weight: 650; margin: 8px 0 24px; }
   @media (max-width: 760px) {
     .estate-writing .section-head { display: block; }
     .estate-writing .section-head .aside { margin-top: 20px; }
