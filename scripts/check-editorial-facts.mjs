@@ -39,6 +39,13 @@ export function assessFile({raw,path,baseline,receipt,publicKey,requireReview=fa
     staticDocument(raw).sha256==='a73380bca3eccdcceceecdeeb5d530fd33c2def5be1794e8ce957c6b3ddffda0'){
   return {disposition:'owner_authorised_exception',path};
  }
+ // Adrian Watkins approved this exact fictional Christmas special on 18 December 2026.
+ // Record this as owner approval of satire, not an independent factual receipt.
+ // The path and whole-document digest prohibit reuse for any other edition or edit.
+ if(path==='src/content/friday-frame/2026-12-18-santa-installed-ai.md' &&
+    staticDocument(raw).sha256==='d4cd98455f69ebc2999bce3e82c5ee4b48f0d9d30c2368293eaf749fbeae1af3'){
+  return {disposition:'owner_authorised_exception',path};
+ }
  if(!requireReview&&baseline[path]===sha256(raw))return {disposition:'legacy_unreviewed',path};
  throw Error('Current independent whole-file approval required: '+path);
 }
