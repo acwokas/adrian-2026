@@ -34,7 +34,8 @@ const description = 'Adrian Watkins: Singapore-based commercial and operating le
       const notice = document.getElementById('seasonal-christmas-2026');
       if (!notice) return;
       const end = Date.parse('2026-12-25T16:00:00Z');
-      const start = Date.parse('2026-12-23T16:00:00Z');
+      const start = Date.parse('2026-12-24T16:00:00Z');
+      let timer;
       function update() {
         const now = Date.now();
         const active = now >= start && now < end;
@@ -43,10 +44,11 @@ const description = 'Adrian Watkins: Singapore-based commercial and operating le
         const image = notice.querySelector('img[data-seasonal-src]');
         if (active && image && !image.getAttribute('src')) image.setAttribute('src', image.getAttribute('data-seasonal-src'));
         if (!active && image) image.removeAttribute('src');
+        if (timer) window.clearTimeout(timer);
+        const remaining = now < start ? start - now : end - now;
+        if (remaining > 0) timer = window.setTimeout(update, Math.min(remaining, 2147483647));
       }
       update();
-      const remaining = Math.max(0, end - Date.now());
-      if (remaining) window.setTimeout(update, Math.min(remaining, 2147483647));
       document.addEventListener('visibilitychange', update);
     })();
   </script>
@@ -428,3 +430,4 @@ const description = 'Adrian Watkins: Singapore-based commercial and operating le
     .work-services li { grid-template-columns: 1fr; gap: 3px; }
   }
 </style>
+
